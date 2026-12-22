@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quillnest Settings</title>
+  <link rel="stylesheet" href="quillnest.css">
+  <style>
+    :root,
+    [data-ph="dusk"] {
+      --pop-bg: radial-gradient(280px 180px at 85% 15%, rgba(224, 231, 255, 0.65), transparent 70%),
+                radial-gradient(260px 180px at 15% 95%, rgba(243, 232, 255, 0.7), transparent 70%),
+                #efe7d4;
+      --pop-card-bg: rgba(255, 255, 255, 0.78);
+      --pop-card-border: rgba(215, 204, 185, 0.85);
+      --pop-tx: #0f172a;
+      --pop-muted: #52525b;
+      --pop-acc: #1e3a8a;
+      --pop-acc-hover: #1d4ed8;
+      --pop-pill-bg: rgba(239, 231, 212, 0.75);
+      --pop-stats-bg: rgba(239, 231, 212, 0.65);
+    }
+
+    [data-ph="night"],
+    [data-theme="dark"] {
+      --pop-bg: radial-gradient(280px 180px at 85% 15%, rgba(99, 102, 241, 0.22), transparent 70%),
+                radial-gradient(260px 180px at 15% 95%, rgba(79, 70, 229, 0.18), transparent 70%),
+                #050711;
+      --pop-card-bg: rgba(15, 23, 42, 0.78);
+      --pop-card-border: rgba(255, 255, 255, 0.14);
+      --pop-tx: #f8fafc;
+      --pop-muted: #94a3b8;
+      --pop-acc: #6366f1;
+      --pop-acc-hover: #4f46e5;
+      --pop-pill-bg: rgba(30, 41, 59, 0.75);
+      --pop-stats-bg: rgba(99, 102, 241, 0.14);
+    }
+
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--pop-bg) !important;
+      color: var(--pop-tx) !important;
+      overflow: hidden;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    .pop-card {
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      background: var(--pop-card-bg) !important;
+      border: 1px solid var(--pop-card-border) !important;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .pop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pop-brand {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 19px;
+      font-style: normal;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--pop-tx);
+    }
+
+    .pop-brand .brand-q {
+      font-family: "Times New Roman", Times, serif !important;
+      font-style: normal !important;
+      font-weight: 700 !important;
+    }
+
+    .pop-brand .pop-brand-ico {
+      font-style: normal;
+      font-size: 18px;
+      color: var(--pop-acc);
+    }
+
+    .pop-domain {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pop-pill-bg);
+      border: 1px solid var(--pop-card-border);
+      color: var(--pop-tx);
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pop-page-stats {
+      background: var(--pop-stats-bg);
+      border: 1px solid var(--pop-card-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pop-tx);
+    }
+
+    .pop-stats-count {
+      font-weight: 700;
+      color: var(--pop-acc);
+    }
+
+    .pop-setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--pop-card-border);
+    }
+
+    .pop-setting-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .pop-setting-label b {
+      font-size: 12.5px;
+      display: block;
+      color: var(--pop-tx);
+    }
+
+    .pop-setting-label small {
+      font-size: 10.5px;
+      color: var(--pop-muted);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .pop-card .sw:checked {
+      background: var(--pop-acc) !important;
+      border-color: var(--pop-acc) !important;
+    }
+
+    .pop-sanctuary-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: var(--pop-acc);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.28);
+      transition: transform 0.2s var(--spring), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pop-sanctuary-btn:hover {
+      background: var(--pop-acc-hover);
+      transform: scale(1.02);
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.36);
+    }
+
+    .pop-sanctuary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pop-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2px;
+      font-size: 10.5px;
+      opacity: 0.7;
+    }
+
+    .mini-cat-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .mini-cat-wrap:hover {
+      opacity: 1;
+    }
+  </style>
+  <script src="scripts/quillnest-core.js"></script>
+  <script src="scripts/popup.js" defer></script>
+</head>
+<body>
+  <div class="pop-card glass">
+    <!-- Header -->
+    <div class="pop-header">
+      <div class="pop-brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--pop-acc);flex:none" aria-hidden="true">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+          <path d="M2 2l7.586 7.586"/>
+          <circle cx="11" cy="11" r="2"/>
+        </svg> <span class="brand-q">Q</span>uillnest
+      </div>
+      <div class="pop-domain" id="pop-domain">Website</div>
+    </div>
+
+    <!-- Active Page Highlights Summary -->
+    <div class="pop-page-stats" id="pop-page-stats">
+      <span>Flower marks on this site:</span>
+      <span class="pop-stats-count" id="pop-marks-count">0 marks</span>
+    </div>
+
+    <!-- The 3 User-Requested Settings -->
+    <div class="pop-settings-list">
+      <!-- Setting 1: Keep toolbar on this website -->
+      <div class="pop-setting-row">
+        <div class="pop-setting-label">
+          <b>Keep toolbar on this website</b>
+          <small>Show the flower bubble every time you visit</small>
+        </div>
+        <input class="sw" type="checkbox" id="pop-keep-toolbar" checked>
+      </div>
+
+      <!-- Setting 2: Save every time you visit -->
+      <div class="pop-setting-row">
+        <div class="pop-setting-label">
+          <b>Save marks every time you visit</b>
+          <small>Automatically restore highlights & notes</small>
+        </div>
+        <input class="sw" type="checkbox" id="pop-auto-save" checked>
+      </div>
+
+      <!-- Setting 3: Make it small (Compact Toolbar) -->
+      <div class="pop-setting-row">
+        <div class="pop-setting-label">
+          <b>Make toolbar small</b>
+          <small>Compact, discreet floating bubble size</small>
+        </div>
+        <input class="sw" type="checkbox" id="pop-compact-toolbar">
+      </div>
+    </div>
+
+    <!-- Primary Action: Open Full Meadow Sanctuary (Screenshot 1) -->
+    <button class="pop-sanctuary-btn" id="pop-open-meadow" type="button">
+      <span>▦</span> Open Dashboard
+    </button>
+
+    <div class="pop-footer">
+      <button id="pop-reload-btn" title="Reload extension to apply new permissions" style="background:none;border:0;color:inherit;cursor:pointer;font-size:11px;opacity:0.8;display:flex;align-items:center;gap:3px;padding:2px 4px;border-radius:4px" type="button">↻ Reload</button>
+      <div class="mini-cat-wrap" id="pop-mini-cat" title="Purr! 🐾">
+        <span>🐱</span> <small id="pop-cat-text">Purr…</small>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
